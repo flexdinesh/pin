@@ -13,8 +13,6 @@
   --pc-text: #0b0d14;
   --pc-text-2: #454c5e;
   --pc-text-3: #5c6376;
-  --pc-halo: #0b0d1459;
-  --pc-halo-2: transparent;
   --pc-code-key: #5c6376;
   --pc-code-val: #0b0d14;
 
@@ -33,8 +31,6 @@
   --pc-text: #e4e8f7;
   --pc-text-2: #adb5d2;
   --pc-text-3: #9ea5c1;
-  --pc-halo: #e4e8f7cc;
-  --pc-halo-2: #e4e8f799;
   --pc-code-key: #9ea5c1;
   --pc-code-val: #e4e8f7;
 }
@@ -184,7 +180,6 @@
     width: 26px;
     height: 26px;
     object-fit: contain;
-    filter: drop-shadow(0 0 1px var(--pc-halo)) drop-shadow(0 0 1px var(--pc-halo-2));
   }
 
   .pc-tile__mono {
