@@ -20,7 +20,8 @@
   --cell-track: var(--cell-min);
   --cell-padding: 9px 14px;
   --cell-gap: 12px;
-  --readout-inline: 14px;
+  --readout-inline: 10px;
+  --readout-width: 84px;
   --tile-gutter: 8px;
   --icon-size: 26px;
   --gutter: clamp(16px, 2vw, 24px);
@@ -33,8 +34,7 @@
   --font-label: 0.6875rem;
   --font-legend: 0.65625rem;
   --font-count: 0.6875rem;
-  --font-figure: 1.125rem;
-  --readout-line-height: 1.375rem;
+  --font-figure: 0.875rem;
   --nav-icon-size: 1.0625rem;
   --search-icon-size: 1rem;
   --bar-control-height: 2.125rem;
@@ -66,7 +66,8 @@
   --cell-min: 190px;
   --cell-padding: 7px 10px;
   --cell-gap: 9px;
-  --readout-inline: 10px;
+  --readout-inline: 8px;
+  --readout-width: 76px;
   --icon-size: 20px;
 }
 
@@ -529,7 +530,6 @@ input {
 
 .cell {
   display: flex;
-  flex-direction: column;
   height: 100%;
   min-height: 44px;
   background: var(--panel);
@@ -564,6 +564,8 @@ input {
 }
 
 .cell-main {
+  flex: 1;
+  min-width: 0;
   display: grid;
   grid-template-columns: var(--icon-size) minmax(0, 1fr);
   align-items: center;
@@ -575,34 +577,52 @@ input {
   grid-row: 1;
 }
 
-/* Dividers run to the tile's edges. */
+/* A column at the tile's right edge, so a widget tile keeps the height of any other.
+   Dividers run to the tile's edges. */
 .readout {
-  margin-top: auto;
+  flex: none;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--border);
-}
-
-.readout-cell {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-  min-width: 0;
-  overflow: hidden;
-  padding: 4px var(--readout-inline);
+  grid-template-columns: auto auto;
+  grid-template-rows: 1fr 1fr;
+  column-gap: 6px;
+  min-width: var(--readout-width);
+  border-left: 1px solid var(--border);
   font-size: var(--font-count);
   color: var(--text-2);
 }
 
+/* One subgrid per row, so words or arrows share a column and figures share another. */
+.readout-cell {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-width: 0;
+  padding-inline: var(--readout-inline);
+}
+
 .readout-cell + .readout-cell {
-  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+}
+
+.readout-label,
+.readout-arrow {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+
+.readout-arrow {
+  display: none;
+  width: 1em;
+  height: 1em;
 }
 
 .readout-value {
-  flex: none;
+  grid-area: 1 / 2;
+  justify-self: end;
   font-size: var(--font-figure);
   font-weight: 600;
-  line-height: var(--readout-line-height);
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
@@ -621,12 +641,24 @@ input {
   color: var(--down);
 }
 
-.readout-off {
-  display: block;
-  padding: 4px var(--readout-inline);
-  font-size: var(--font-count);
-  line-height: var(--readout-line-height);
+.readout-off-text,
+.readout-off-icon {
+  grid-area: 1 / 1 / -1 / -1;
   color: var(--text-3);
+}
+
+.readout-off-text {
+  align-self: center;
+  padding-inline: var(--readout-inline);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.readout-off-icon {
+  display: none;
+  place-self: center;
+  width: 15px;
+  height: 15px;
 }
 
 .cell-text {
@@ -694,14 +726,41 @@ input {
   }
 }
 
+/* Arrows stand in for the words, which stay for screen readers, so the name keeps its room. */
+@container (width < 15rem) {
+  .readout {
+    --readout-inline: 8px;
+    min-width: 0;
+  }
+
+  .readout-off {
+    min-width: 40px;
+  }
+
+  .cell:has(.readout) .cell-description {
+    display: none;
+  }
+
+  .readout-label,
+  .readout-off-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .readout-arrow,
+  .readout-off-icon {
+    display: block;
+  }
+}
+
 @container (width < 224px) {
   .cell-main {
     padding-inline: 9px;
     column-gap: 8px;
-  }
-
-  .readout-cell {
-    padding-inline: 6px;
   }
 }
 
@@ -784,8 +843,7 @@ input {
     --font-label: 0.8125rem;
     --font-legend: 0.8125rem;
     --font-count: 0.8125rem;
-    --font-figure: 1.25rem;
-    --readout-line-height: 1.625rem;
+    --font-figure: 1.0625rem;
     --nav-icon-size: 1.375rem;
     --search-icon-size: 1.25rem;
     --bar-control-height: max(44px, 2.75rem);

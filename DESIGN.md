@@ -63,9 +63,9 @@ typography:
     fontFeature: "'tnum'"
   figure:
     fontFamily: "'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "1.125rem"
+    fontSize: "0.875rem"
     fontWeight: 600
-    lineHeight: "1.375rem"
+    lineHeight: 1.2
     fontFeature: "'tnum'"
 rounded:
   none: "0px"
@@ -81,6 +81,10 @@ spacing:
   cell-gap-compact: "9px"
   cell-min: "224px"
   cell-min-compact: "190px"
+  readout-width: "84px"
+  readout-width-compact: "76px"
+  readout-inline: "10px"
+  readout-inline-compact: "8px"
 # Desktop defaults unless a shared CSS dimension is referenced; mobile behavior is below.
 components:
   bar:
@@ -154,7 +158,8 @@ components:
     textColor: "{colors.text-2}"
     typography: "{typography.count}"
     rounded: "{rounded.none}"
-    padding: "4px 14px"
+    padding: "0 10px"
+    width: "{spacing.readout-width}"
   readout-figure:
     textColor: "{colors.text}"
     typography: "{typography.figure}"
@@ -250,7 +255,7 @@ The root stays at `100%` to honor browser text settings; the Body role is applie
 | Label | `--font-label` | 0.6875rem (11px) | 0.8125rem (13px) |
 | Legend | `--font-legend` | 0.65625rem (10.5px) | 0.8125rem (13px) |
 | Count / Tag | `--font-count` | 0.6875rem (11px) | 0.8125rem (13px) |
-| Figure | `--font-figure` | 1.125rem (18px) | 1.25rem (20px) |
+| Figure | `--font-figure` | 0.875rem (14px) | 1.0625rem (17px) |
 
 - **Title** (600, 1.4): The config title in the bar and the first line of a notice. The system has no display or headline size.
 - **Body** (400, 1.4): Filter text, notice copy, and button labels. The filter inherits the primary Body size, including 17px on mobile.
@@ -260,7 +265,7 @@ The root stays at `100%` to honor browser text settings; the Body role is applie
 - **Label** (600, 0.1em, uppercase): Group names in title bars.
 - **Legend** (400, 0.1em, uppercase): The name of a settings group.
 - **Count** (400, tabular numerals): Group counts, the filter's match count, label tags, which keep the name as written, and readout labels.
-- **Figure** (600, tabular numerals): A widget's live counts, and nothing else. Its line height is `--readout-line-height`: 1.375rem (22px) on desktop and 1.625rem (26px) on mobile. It sets the system's one step above Title.
+- **Figure** (600, 1.2, tabular numerals): A widget's live counts, and nothing else. It matches the Body size, so two rows of figures fit the height of a name and description.
 
 ### Named Rules
 
@@ -371,14 +376,15 @@ The signature element. A whole-tile link at a 44px minimum height, with a hairli
 
 ### Widget Readout
 
-The bottom of a bookmark cell whose bookmark has a widget, inside the same link. Two equal cells under the name row, split by hairlines that run to the tile's edges with no gutter: a figure and its label on one baseline.
+A column at the right edge of a bookmark cell whose bookmark has a widget, inside the same link, so a widget tile keeps the height of any other tile. A hairline separates it from the name, and two equal rows split the tile's height, divided by a hairline that runs to the tile's edges with no gutter. Each row holds a label at the start and its figure at the end. The labels share one column and the figures another, right-aligned, so both rows line up.
 
 - **Healthy:** Up in ink. A zero down in faint ink.
 - **Down:** A non-zero down count takes Down Red, and its label steps from Count weight to 600.
 - **Loading:** Dashes in faint ink, hidden from assistive technology. Nothing moves.
-- **Unreachable:** One line in faint ink, "Can't reach Gatus", at the same height. The link still works, and old counts never stay on screen.
+- **Unreachable:** "Can't reach Gatus" in faint ink, spanning both rows and wrapping to two lines. The link still works, and old counts never stay on screen.
 - **Top match and focus:** The whole tile takes them as any cell does; the readout adds nothing.
-- **Layout** The Gatus readout stays attached to the bottom of its tile. Refreshes preserve the tile's dimensions. Groups with widgets align tile content at the top, with each icon centered on its text. In narrow columns, labels clip before counts. Counts refresh without a live region to avoid interrupting screen readers.
+- **Narrow tiles** Below 15rem, which includes the default desktop columns and phones, up and down arrows replace the words, which stay for screen readers. The column shrinks to fit, the widget tile hides its description, and an unreachable readout becomes an unplugged icon with the same words as a tooltip and for screen readers.
+- **Layout** The column is 84px wide (76px in Compact) and grows only to fit its figures. Refreshes preserve the tile's dimensions. Counts refresh without a live region to avoid interrupting screen readers.
 
 ### Group Header
 
