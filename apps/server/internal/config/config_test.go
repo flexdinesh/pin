@@ -74,10 +74,10 @@ func TestParseHalo(t *testing.T) {
 	}
 	var got []bool
 	for _, bookmark := range cfg.Groups[0].Bookmarks {
-		got = append(got, bookmark.NoHalo)
+		got = append(got, bookmark.Halo)
 	}
-	if want := []bool{true, false, false}; !slices.Equal(got, want) {
-		t.Errorf("NoHalo = %v, want %v", got, want)
+	if want := []bool{false, true, false}; !slices.Equal(got, want) {
+		t.Errorf("Halo = %v, want %v", got, want)
 	}
 }
 

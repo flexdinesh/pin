@@ -14,8 +14,7 @@
   --accent: light-dark(#b45309, #fbbf24);
   --accent-wash: light-dark(#b4530912, #fbbf241a);
   --accent-line: light-dark(#b4530980, #fbbf2466);
-  --icon-halo: light-dark(#0b0d1459, #e4e8f7cc);
-  --icon-halo-2: light-dark(transparent, #e4e8f799);
+  --icon-halo: light-dark(#0b0d1499, #e4e8f799);
 
   --cell-min: 224px;
   --cell-track: var(--cell-min);
@@ -718,13 +717,11 @@ input {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  /* Keeps dark logos visible on dark panels and light logos on light ones. */
-  filter: drop-shadow(0 0 1px var(--icon-halo)) drop-shadow(0 0 1px var(--icon-halo-2));
 }
 
-/* An opaque tile has a square edge, so the halo would frame it. */
-.icon img.no-halo {
-  filter: none;
+/* Opt-in, so a dark logo stays visible on dark panels and a light logo on light ones. */
+.icon img.halo {
+  filter: drop-shadow(0 0 0.5px var(--icon-halo));
 }
 
 .mask {

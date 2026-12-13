@@ -45,9 +45,9 @@ type Bookmark struct {
 	URL         string     `json:"url"`
 	Description string     `json:"description,omitempty"`
 	Icon        *icon.Icon `json:"icon,omitempty"`
-	// NoHalo drops the legibility halo from an image icon that is an opaque
-	// tile, where the halo traces the tile's edge as a frame.
-	NoHalo bool    `json:"noHalo,omitempty"`
+	// Halo adds a legibility outline to an image icon, for a dark logo on a
+	// dark panel or a light logo on a light one.
+	Halo   bool    `json:"halo,omitempty"`
 	Label  *Label  `json:"label,omitempty"`
 	Widget *Widget `json:"widget,omitempty"`
 }
@@ -230,7 +230,7 @@ func parseEntry(node *yaml.Node, labels map[string]Label) (string, Bookmark, err
 				errs = append(errs, fmt.Errorf("halo: %w", err))
 				continue
 			}
-			bookmark.NoHalo, haloSet = !parsed, true
+			bookmark.Halo, haloSet = parsed, true
 			continue
 		}
 

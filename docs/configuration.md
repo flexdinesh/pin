@@ -22,7 +22,7 @@ bookmarks:
     url: https://grafana.example.com  # required, http or https
     group: Monitoring       # optional
     icon: grafana           # optional, see Icons
-    halo: false             # optional, default true, image icons only
+    halo: true              # optional, default false, image icons only
     description: Metrics    # optional
     label: vpn              # optional, must be defined under labels
     widget:                 # optional, see widgets.md
@@ -45,7 +45,7 @@ bookmarks:
 | `url` | yes | `http` or `https` URL with a host. |
 | `group` | no | Group heading. Groups appear in order of first use. Ungrouped bookmarks come last, with no heading. |
 | `icon` | no | See [Icons](#icons). Without one, the tile shows the name's first letter. |
-| `halo` | no | `false` drops the faint outline around an image icon. Use it for logos that are opaque squares, where the halo draws a frame. |
+| `halo` | no | `true` adds a faint outline around an image icon. Use it for a dark logo that would vanish on the dark theme, or a light one on the light theme. |
 | `description` | no | Short text under the name. |
 | `label` | no | One label name from `labels`. Shown as a small tag. |
 | `widget` | no | Live status. See [widgets.md](widgets.md). |

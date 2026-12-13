@@ -15,8 +15,7 @@ colors:
   accent: "light-dark(#b45309, #fbbf24)"
   accent-wash: "light-dark(#b4530912, #fbbf241a)"
   accent-line: "light-dark(#b4530980, #fbbf2466)"
-  icon-halo: "light-dark(#0b0d1459, #e4e8f7cc)"
-  icon-halo-2: "light-dark(transparent, #e4e8f799)"
+  icon-halo: "light-dark(#0b0d1499, #e4e8f799)"
 # Desktop defaults; mobile overrides and browser-default px equivalents are in Typography.
 typography:
   title:
@@ -222,7 +221,7 @@ Cool neutrals tinted slightly toward blue, plus one amber that is darker and bur
 - **Ink** (#0b0d14, #e4e8f7): Link names, titles, and typed text.
 - **Soft Ink** (#454c5e, #adb5d2): Descriptions, group names, label tags, resting icons, and notice copy.
 - **Faint Ink** (#5c6376, #9ea5c1): Counts, legends, placeholder, and the title separator. It holds at least 4.6:1 on every surface it appears on in both themes, hover and amber wash included.
-- **Logo Halo** (#0b0d1459, #e4e8f7cc; second pass transparent, #e4e8f799): A tight outline behind image logos so a dark logo stays visible on dark panels and a light logo on light ones.
+- **Logo Halo** (#0b0d1499, #e4e8f799): An opt-in tight outline behind an image logo so a dark logo stays visible on dark panels and a light logo on light ones.
 
 ### Named Rules
 
@@ -303,7 +302,7 @@ Flat. Depth comes from tonal steps (ground, panel, strip) and hairlines. The sti
 
 - **Selected ring** (`box-shadow: inset 0 0 0 1px var(--accent)`): A selected segment.
 - **Top match ring** (`box-shadow: inset 0 0 0 1px var(--accent-line)`): The cell Enter will open.
-- **Logo halo** (`filter: drop-shadow(0 0 1px var(--icon-halo)) drop-shadow(0 0 1px var(--icon-halo-2))`): Image logos only. A legibility aid for third-party artwork, and the only blur in the system. Bookmarks set `halo: false` for logos that are opaque tiles, where it would trace a frame.
+- **Logo halo** (`filter: drop-shadow(0 0 0.5px var(--icon-halo))`): Image logos only, off by default. A legibility aid for third-party artwork, and the only blur in the system. Bookmarks set `halo: true` for a logo that would vanish against the panel, so colored logos never glow.
 
 ### Named Rules
 

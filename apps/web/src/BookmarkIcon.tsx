@@ -5,7 +5,7 @@ function monogram(name: string): string {
   return (/[\p{L}\p{N}]/u.exec(name)?.[0] ?? '?').toUpperCase()
 }
 
-export function BookmarkIcon(props: { name: string; icon?: Icon; noHalo?: boolean }) {
+export function BookmarkIcon(props: { name: string; icon?: Icon; halo?: boolean }) {
   const [failed, setFailed] = createSignal(false)
   const onFail = () => setFailed(true)
 
@@ -35,7 +35,7 @@ export function BookmarkIcon(props: { name: string; icon?: Icon; noHalo?: boolea
             src={props.icon?.src}
             alt=""
             decoding="async"
-            classList={{ 'no-halo': props.noHalo === true }}
+            classList={{ halo: props.halo === true }}
             onError={onFail}
           />
         </Match>

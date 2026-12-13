@@ -11,7 +11,7 @@ export type Bookmark = {
   url: string
   description?: string
   icon?: Icon
-  noHalo?: boolean
+  halo?: boolean
   label?: Label
   widget?: Widget
 }
@@ -55,7 +55,7 @@ function parseBookmark(value: unknown): Bookmark {
   if (typeof value.description === 'string') bookmark.description = value.description
   const icon = parseIcon(value.icon)
   if (icon) bookmark.icon = icon
-  if (value.noHalo === true) bookmark.noHalo = true
+  if (value.halo === true) bookmark.halo = true
   const label = parseLabel(value.label)
   if (label) bookmark.label = label
   const widget = parseWidget(value.widget)

@@ -202,22 +202,7 @@
       "icon-halo": {
         "role": "neutral",
         "displayName": "Logo Halo",
-        "canonical": "light-dark(#0b0d1459, #e4e8f7cc)",
-        "tonalRamp": [
-          "oklch(15% 0.015 274)",
-          "oklch(26% 0.021 274)",
-          "oklch(38% 0.021 274)",
-          "oklch(49% 0.021 274)",
-          "oklch(61% 0.021 274)",
-          "oklch(72% 0.021 274)",
-          "oklch(84% 0.021 274)",
-          "oklch(95% 0.008 274)"
-        ]
-      },
-      "icon-halo-2": {
-        "role": "neutral",
-        "displayName": "Logo Halo, Second Pass",
-        "canonical": "light-dark(transparent, #e4e8f799)",
+        "canonical": "light-dark(#0b0d1499, #e4e8f799)",
         "tonalRamp": [
           "oklch(15% 0.015 274)",
           "oklch(26% 0.021 274)",
@@ -281,8 +266,8 @@
       },
       {
         "name": "logo-halo",
-        "value": "drop-shadow(0 0 1px var(--icon-halo)) drop-shadow(0 0 1px var(--icon-halo-2))",
-        "purpose": "A filter on image logos only, for legibility on either theme."
+        "value": "drop-shadow(0 0 0.5px var(--icon-halo))",
+        "purpose": "An opt-in filter on image logos only (halo: true), for legibility on either theme."
       }
     ],
     "motion": [

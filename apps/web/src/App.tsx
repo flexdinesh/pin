@@ -98,7 +98,7 @@ function BookmarkCell(props: {
           <BookmarkIcon
             name={props.bookmark.name}
             icon={props.bookmark.icon}
-            noHalo={props.bookmark.noHalo}
+            halo={props.bookmark.halo}
           />
           <span class="cell-text">
             <span class="cell-name">{props.bookmark.name}</span>

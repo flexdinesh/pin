@@ -19,15 +19,15 @@ describe('BookmarkIcon', () => {
     expect(container.querySelector('.monogram')).toBeNull()
   })
 
-  it('drops the halo only from an image icon that opts out', () => {
+  it('adds the halo only to an image icon that opts in', () => {
     const { container } = render(() => (
       <>
         <BookmarkIcon name="A" icon={{ kind: 'image', src: 'https://i.test/a.svg' }} />
-        <BookmarkIcon name="B" icon={{ kind: 'image', src: 'https://i.test/b.svg' }} noHalo />
+        <BookmarkIcon name="B" icon={{ kind: 'image', src: 'https://i.test/b.svg' }} halo />
       </>
     ))
     const images = [...container.querySelectorAll('img')]
-    expect(images.map((image) => image.classList.contains('no-halo'))).toEqual([false, true])
+    expect(images.map((image) => image.classList.contains('halo'))).toEqual([false, true])
   })
 
   it('falls back to a monogram when an image fails', () => {

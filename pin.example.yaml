@@ -62,13 +62,13 @@ bookmarks:
     icon: sh-home-assistant.svg
     description: Home automation
 
-  # Direct icon URL. halo: false drops the outline from a logo that is an opaque
-  # tile, where it would draw a frame.
+  # Direct icon URL. halo: true outlines a dark logo so it stays visible on the
+  # dark theme.
   - name: Wiki
     url: https://wiki.example.com
     group: Home
     icon: https://wiki.example.com/favicon.svg
-    halo: false
+    halo: true
 
   # Without group or icon: listed last, shown with a monogram.
   - name: Router
