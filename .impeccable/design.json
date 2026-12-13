@@ -226,7 +226,7 @@
       },
       "name": {
         "displayName": "Name",
-        "purpose": "Link names, which wrap instead of truncating."
+        "purpose": "Link names, on one line with an ellipsis when they overflow."
       },
       "description": {
         "displayName": "Description",
@@ -365,9 +365,9 @@
       "name": "Widget Readout",
       "kind": "custom",
       "refersTo": "readout",
-      "description": "Live counts at the bottom of a widget's tile, inside the same link, split by hairlines that run to the tile's edges. A non-zero down count takes Down Red.",
-      "html": "<span class=\"ds-readout\"><span class=\"ds-readout-cell\"><span class=\"ds-readout-figure\">12</span> up</span><span class=\"ds-readout-cell ds-readout-down\"><span class=\"ds-readout-figure\">2</span> down</span></span>",
-      "css": ".ds-readout { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); font-family: 'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; } .ds-readout-cell { display: flex; align-items: baseline; gap: 5px; padding: 4px 14px; font-size: 11px; color: var(--text-2); } .ds-readout-cell + .ds-readout-cell { border-left: 1px solid var(--border); } .ds-readout-figure { font-size: 18px; font-weight: 600; line-height: 22px; font-variant-numeric: tabular-nums; color: var(--text); } .ds-readout-down { font-weight: 600; color: var(--down); } .ds-readout-down .ds-readout-figure { color: var(--down); }"
+      "description": "Live counts in a column at the right edge of a widget's tile, inside the same link, so the tile keeps the height of any other. Two rows split by hairlines that run to the tile's edges, labels and right-aligned figures each sharing a column. Narrow tiles swap the words for arrows. A non-zero down count takes Down Red.",
+      "html": "<span class=\"ds-readout\"><span class=\"ds-readout-cell\"><span class=\"ds-readout-figure\">12</span> <span class=\"ds-readout-label\">up</span></span><span class=\"ds-readout-cell ds-readout-down\"><span class=\"ds-readout-figure\">2</span> <span class=\"ds-readout-label\">down</span></span></span>",
+      "css": ".ds-readout { display: grid; grid-template-columns: auto auto; grid-template-rows: 1fr 1fr; column-gap: 6px; min-width: 84px; min-height: 56px; border-left: 1px solid var(--border); font-family: 'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11px; color: var(--text-2); } .ds-readout-cell { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; padding-inline: 10px; } .ds-readout-cell + .ds-readout-cell { border-top: 1px solid var(--border); } .ds-readout-label { grid-area: 1 / 1; justify-self: start; } .ds-readout-figure { grid-area: 1 / 2; justify-self: end; font-size: 14px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--text); } .ds-readout-down { font-weight: 600; color: var(--down); } .ds-readout-down .ds-readout-figure { color: var(--down); }"
     },
     {
       "name": "Label Tag",
@@ -375,7 +375,7 @@
       "refersTo": "tag",
       "description": "A small outlined name at a tile's far end, with a 6px square when the label has a configured color.",
       "html": "<span class=\"ds-tag\"><span class=\"ds-tag-color\" style=\"background-color: #0ea5e9\" aria-hidden=\"true\"></span><span class=\"ds-tag-name\">vpn</span></span>",
-      "css": ".ds-tag { display: inline-flex; align-items: center; gap: 5px; padding: 1px 5px; border: 1px solid var(--border-strong); font-family: 'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11px; line-height: 1.4; color: var(--text-2); } .ds-tag-color { flex: none; width: 6px; height: 6px; } .ds-tag-name { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }"
+      "css": ".ds-tag { display: inline-flex; align-items: center; gap: 5px; padding: 0 5px; border: 1px solid var(--border-strong); font-family: 'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11px; line-height: 1.4; color: var(--text-2); } .ds-tag-color { flex: none; width: 6px; height: 6px; } .ds-tag-name { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }"
     },
     {
       "name": "Monogram Fallback",
@@ -438,6 +438,11 @@
       {
         "name": "The Equal Columns Rule",
         "body": "Each bookmark occupies one cell in config order. The tallest tile sets the row height. Partial rows start at the left and keep the same column widths.",
+        "section": "layout"
+      },
+      {
+        "name": "The Two Line Rule",
+        "body": "A tile never grows past two lines of text: the name, then its description or, on narrow tiles, its label tag in the description's place. Text that does not fit truncates with an ellipsis instead of wrapping, and a widget readout fits the same height, so every row stays one tile tall.",
         "section": "layout"
       },
       {

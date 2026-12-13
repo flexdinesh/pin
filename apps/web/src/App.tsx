@@ -7,6 +7,7 @@ import House from 'lucide-solid/icons/house'
 import RotateCw from 'lucide-solid/icons/rotate-cw'
 import Search from 'lucide-solid/icons/search'
 import SettingsIcon from 'lucide-solid/icons/settings'
+import Unplug from 'lucide-solid/icons/unplug'
 import X from 'lucide-solid/icons/x'
 import {
   createEffect,
@@ -35,10 +36,18 @@ const filterHintId = 'filter-hint'
 const countBookmarks = (groups: Group[]) =>
   groups.reduce((total, group) => total + group.bookmarks.length, 0)
 
-function ReadoutCell(props: { value: string; label: string; class?: string }) {
+// The figure comes first so the link's name reads "12 up"; CSS puts the word or arrow first.
+function ReadoutCell(props: { value: string; label: 'up' | 'down'; class?: string }) {
   return (
     <span class={`readout-cell ${props.class ?? ''}`}>
-      <span class="readout-value">{props.value}</span> {props.label}
+      <Show
+        when={props.label === 'up'}
+        fallback={<ArrowDown class="readout-arrow" stroke-width={2} aria-hidden="true" />}
+      >
+        <ArrowUp class="readout-arrow" stroke-width={2} aria-hidden="true" />
+      </Show>
+      <span class="readout-value">{props.value}</span>{' '}
+      <span class="readout-label">{props.label}</span>
     </span>
   )
 }
@@ -47,7 +56,11 @@ function WidgetReadout(props: { state: WidgetState }) {
   return (
     <Switch>
       <Match when={props.state.kind === 'unreachable'}>
-        <span class="readout readout-off">Can't reach Gatus</span>
+        {/* Narrow tiles show only the icon, so the title keeps the words on hover. */}
+        <span class="readout readout-off" title="Can't reach Gatus">
+          <span class="readout-off-text">Can't reach Gatus</span>
+          <Unplug class="readout-off-icon" stroke-width={2} aria-hidden="true" />
+        </span>
       </Match>
       <Match when={props.state.kind === 'loading'}>
         {/* Nothing is known yet, so the link's name carries no status. */}
@@ -101,7 +114,10 @@ function BookmarkCell(props: {
             halo={props.bookmark.halo}
           />
           <span class="cell-text">
-            <span class="cell-name">{props.bookmark.name}</span>
+            {/* Long names truncate, so hovering the name shows it in full. */}
+            <span class="cell-name" title={props.bookmark.name}>
+              {props.bookmark.name}
+            </span>
             <Show when={settings().showDescriptions && props.bookmark.description}>
               <span class="cell-description">{props.bookmark.description}</span>
             </Show>

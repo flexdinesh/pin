@@ -17,7 +17,7 @@ Unresolved: none.
 
 THESIS: Equal-width columns line up across groups. Each bookmark occupies one cell. Gatus status stays inside its link. No sidebars, free-standing stat cards, hero headers or soft shadows.
 
-OWN-WORLD: Pure white or deep slate ground, cool neutral ink, amber only for focus, top match and selected settings, red only on a non-zero down count. IBM Plex Sans throughout, Lucide icons with square caps, zero radius everywhere, low-alpha hairlines as the only elevation. Each group has a neutral title bar with a small tracked uppercase label and a count, and no container around its tiles. Names wrap, descriptions stay on one line with an ellipsis and tags fit inside the tile. Theme inspired by px0.ai.
+OWN-WORLD: Pure white or deep slate ground, cool neutral ink, amber only for focus, top match and selected settings, red only on a non-zero down count. IBM Plex Sans throughout, Lucide icons with square caps, zero radius everywhere, low-alpha hairlines as the only elevation. Each group has a neutral title bar with a small tracked uppercase label and a count, and no container around its tiles. A tile never exceeds two lines: names and descriptions each stay on one line with an ellipsis, and tags fit inside the tile, taking the description's line on narrow tiles. Theme inspired by px0.ai.
 
 STORY: The visitor sees every link at once, recognizes it by logo and name, and leaves. Typing narrows the grid, and Enter opens the top match.
 

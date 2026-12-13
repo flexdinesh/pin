@@ -69,6 +69,14 @@ describe('dashboard', () => {
     expect(document.title).toBe('Lab')
   })
 
+  it('keeps a truncated name whole on hover and in the link name', async () => {
+    await renderLoaded()
+    const name = grafanaLink().querySelector('.cell-name')
+    expect(name?.getAttribute('title')).toBe('Grafana')
+    // The title only adds a tooltip; the name still comes from the text, once.
+    expect(screen.getByRole('link', { name: /^Grafana\s*Metrics$/ })).toBe(grafanaLink())
+  })
+
   it('shows an empty state for a config without bookmarks', async () => {
     stubFetch(respondWith({ title: 'pin', groups: [] }))
     render(() => <App />)
@@ -661,6 +669,15 @@ describe('widget tile', () => {
     expect(link.querySelector('.readout-down')?.textContent).toContain('2 down')
   })
 
+  it('keeps the arrows out of the counts it names', async () => {
+    renderWidget(() => Promise.resolve(Response.json({ up: 12, down: 2 })))
+    const link = await screen.findByRole('link', { name: /12 up/ })
+    const arrows = [...link.querySelectorAll('.readout-arrow')]
+    expect(arrows).toHaveLength(2)
+    for (const arrow of arrows) expect(arrow.getAttribute('aria-hidden')).toBe('true')
+    expect(link.querySelector('.readout-down .readout-label')?.textContent).toBe('down')
+  })
+
   it('stays quiet when nothing is down', async () => {
     renderWidget(() => Promise.resolve(Response.json({ up: 14, down: 0 })))
     const link = await screen.findByRole('link', { name: /14 up/ })
@@ -678,6 +695,11 @@ describe('widget tile', () => {
     renderWidget(() => Promise.resolve(new Response('widget unavailable', { status: 502 })))
     const link = await screen.findByRole('link', { name: /Can't reach Gatus/ })
     expect(link.getAttribute('href')).toBe('https://gatus.test/')
+    // Narrow tiles show only the icon, so the words stay as text and on hover.
+    const readout = link.querySelector('.readout-off')
+    expect(readout?.getAttribute('title')).toBe("Can't reach Gatus")
+    expect(readout?.querySelector('.readout-off-text')?.textContent).toBe("Can't reach Gatus")
+    expect(readout?.querySelector('.readout-off-icon')?.getAttribute('aria-hidden')).toBe('true')
   })
 
   it('does not refetch or lose the counts while filtering', async () => {
