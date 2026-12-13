@@ -226,7 +226,7 @@
       },
       "name": {
         "displayName": "Name",
-        "purpose": "Link names, which wrap instead of truncating."
+        "purpose": "Link names, on one line with an ellipsis when they overflow."
       },
       "description": {
         "displayName": "Description",
@@ -375,7 +375,7 @@
       "refersTo": "tag",
       "description": "A small outlined name at a tile's far end, with a 6px square when the label has a configured color.",
       "html": "<span class=\"ds-tag\"><span class=\"ds-tag-color\" style=\"background-color: #0ea5e9\" aria-hidden=\"true\"></span><span class=\"ds-tag-name\">vpn</span></span>",
-      "css": ".ds-tag { display: inline-flex; align-items: center; gap: 5px; padding: 1px 5px; border: 1px solid var(--border-strong); font-family: 'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11px; line-height: 1.4; color: var(--text-2); } .ds-tag-color { flex: none; width: 6px; height: 6px; } .ds-tag-name { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }"
+      "css": ".ds-tag { display: inline-flex; align-items: center; gap: 5px; padding: 0 5px; border: 1px solid var(--border-strong); font-family: 'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11px; line-height: 1.4; color: var(--text-2); } .ds-tag-color { flex: none; width: 6px; height: 6px; } .ds-tag-name { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }"
     },
     {
       "name": "Monogram Fallback",
@@ -438,6 +438,11 @@
       {
         "name": "The Equal Columns Rule",
         "body": "Each bookmark occupies one cell in config order. The tallest tile sets the row height. Partial rows start at the left and keep the same column widths.",
+        "section": "layout"
+      },
+      {
+        "name": "The Two Line Rule",
+        "body": "A tile never grows past two lines of text: the name, then its description or, on narrow tiles, its label tag in the description's place. Text that does not fit truncates with an ellipsis instead of wrapping, and a widget readout fits the same height, so every row stays one tile tall.",
         "section": "layout"
       },
       {

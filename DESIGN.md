@@ -153,7 +153,7 @@ components:
     textColor: "{colors.text-2}"
     typography: "{typography.count}"
     rounded: "{rounded.none}"
-    padding: "1px 5px"
+    padding: "0 5px"
   readout:
     textColor: "{colors.text-2}"
     typography: "{typography.count}"
@@ -259,7 +259,7 @@ The root stays at `100%` to honor browser text settings; the Body role is applie
 
 - **Title** (600, 1.4): The config title in the bar and the first line of a notice. The system has no display or headline size.
 - **Body** (400, 1.4): Filter text, notice copy, and button labels. The filter inherits the primary Body size, including 17px on mobile.
-- **Name** (500, 1.4): Link names. Long names wrap instead of truncating.
+- **Name** (500, 1.4): Link names, on one line with an ellipsis when the text overflows. Hovering the name shows it in full.
 - **Description** (400, 1.4) One line below the name, with an ellipsis when the text overflows.
 - **Control** (400, 1.4): Segment labels, stepping to 600 when selected. Labels can wrap as text grows.
 - **Label** (600, 0.1em, uppercase): Group names in title bars.
@@ -294,6 +294,8 @@ At 640px and below or on a coarse pointer, controls reach at least 44px and the 
 ### Named Rules
 
 **The Equal Columns Rule.** Each bookmark occupies one cell in config order. The tallest tile sets the row height. Partial rows start at the left and keep the same column widths.
+
+**The Two Line Rule.** A tile never grows past two lines of text: the name, then its description or, on narrow tiles, its label tag in the description's place. Text that does not fit truncates with an ellipsis instead of wrapping, and a widget readout fits the same height, so every row stays one tile tall.
 
 **The Everything Is Visible Rule.** All links are on the page at rest, unless the viewer folded their group. Groups start open, the filter reaches inside folded ones, and the grid never paginates or scrolls within a group.
 
@@ -372,7 +374,7 @@ The signature element. A whole-tile link at a 44px minimum height, with a hairli
 - **Focus:** The amber ring sits inside the tile (offset -2px).
 - **Top match:** While filtering, the cell Enter will open takes the amber wash, the softer amber ring, and a small outlined Enter hint at its far end. Coarse pointers hide the hint. Once a result has keyboard focus, Enter opens that result, so the wash and hint move to it and the top match returns to rest.
 - **Icon:** Multicolor logos and single-color masks share a contained box. When a source is missing or fails, a monogram stands in: the name's first letter or digit in weight 600 at half the icon size, in soft ink, in a bordered square.
-- **Label tag** The outlined tag sits beside the name or below the text on narrow tiles. It uses the Count role in soft ink. Long labels truncate within the tile, leaving room for the bookmark name. A configured color adds a 6px square before the label.
+- **Label tag** The outlined tag sits beside the name, or on narrow tiles takes the description's line, hiding the description. It uses the Count role in soft ink. Long labels truncate within the tile, leaving room for the bookmark name. A configured color adds a 6px square before the label.
 
 ### Widget Readout
 

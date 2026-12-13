@@ -69,6 +69,14 @@ describe('dashboard', () => {
     expect(document.title).toBe('Lab')
   })
 
+  it('keeps a truncated name whole on hover and in the link name', async () => {
+    await renderLoaded()
+    const name = grafanaLink().querySelector('.cell-name')
+    expect(name?.getAttribute('title')).toBe('Grafana')
+    // The title only adds a tooltip; the name still comes from the text, once.
+    expect(screen.getByRole('link', { name: /^Grafana\s*Metrics$/ })).toBe(grafanaLink())
+  })
+
   it('shows an empty state for a config without bookmarks', async () => {
     stubFetch(respondWith({ title: 'pin', groups: [] }))
     render(() => <App />)

@@ -114,7 +114,10 @@ function BookmarkCell(props: {
             halo={props.bookmark.halo}
           />
           <span class="cell-text">
-            <span class="cell-name">{props.bookmark.name}</span>
+            {/* Long names truncate, so hovering the name shows it in full. */}
+            <span class="cell-name" title={props.bookmark.name}>
+              {props.bookmark.name}
+            </span>
             <Show when={settings().showDescriptions && props.bookmark.description}>
               <span class="cell-description">{props.bookmark.description}</span>
             </Show>

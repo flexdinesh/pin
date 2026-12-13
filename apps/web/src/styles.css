@@ -668,9 +668,12 @@ input {
   gap: 1px;
 }
 
+/* A tile holds at most two lines: the name, then a description or label. Both truncate. */
 .cell-name {
   font-weight: 500;
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .cell-description {
@@ -686,7 +689,7 @@ input {
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 1px 5px;
+  padding: 0 5px;
   border: 1px solid var(--border-strong);
   font-size: var(--font-count);
   color: var(--text-2);
@@ -717,12 +720,25 @@ input {
   visibility: hidden;
 }
 
-/* Give the name the full text column when a label would crowd it. */
+/* Give the name the full text column when a label would crowd it. The label takes the
+   description's line, so the tile stays at two lines. */
 @container (width < 18.75rem) {
   .tag {
     grid-area: 2 / 2;
     justify-self: start;
     max-width: 100%;
+  }
+
+  .cell-main:has(.tag) {
+    row-gap: 1px;
+  }
+
+  .cell-main:has(.tag) > .icon {
+    grid-row: 1 / span 2;
+  }
+
+  .cell-main:has(.tag) .cell-description {
+    display: none;
   }
 }
 
