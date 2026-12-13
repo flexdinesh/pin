@@ -21,7 +21,7 @@ The cog sets these. Each browser keeps its own settings.
 | Setting | Options |
 | --- | --- |
 | Theme | System, light, dark |
-| Columns | Auto, 1 to 6 |
+| Columns | Auto fits as many equal columns as space allows. Choose 1 to 6 to set a maximum. |
 | Density | Comfortable, compact |
 | Open links | New tab, same tab |
 | Descriptions | Show, hide |

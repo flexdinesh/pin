@@ -33,6 +33,7 @@ async function renderLoaded() {
 }
 
 const linkNames = () => screen.queryAllByRole('link').map((link) => link.textContent)
+const linkUrls = () => screen.getAllByRole('link').map((link) => link.getAttribute('href'))
 const grafanaLink = () => screen.getByRole<HTMLAnchorElement>('link', { name: /Grafana/ })
 const filterInput = () => screen.getByRole<HTMLInputElement>('textbox')
 const focused = () => document.activeElement
@@ -619,6 +620,7 @@ describe('widget tile', () => {
             url: 'https://gatus.test/',
             widget: { id: '0', type: 'gatus' },
           },
+          { name: 'Proxmox Backup Server', url: 'https://backup.test/' },
         ],
       },
     ],
@@ -632,6 +634,22 @@ describe('widget tile', () => {
     render(() => <App />)
     return fetchStub
   }
+
+  it('keeps one link per bookmark in config order when switching columns around a widget', async () => {
+    renderWidget(() => Promise.resolve(Response.json({ up: 57, down: 0 })))
+    await screen.findByRole('link', { name: /57 up/ })
+    const expected = ['https://grafana.test/', 'https://gatus.test/', 'https://backup.test/']
+    const root = document.documentElement
+
+    await userEvent.click(screen.getByRole('radio', { name: '2', hidden: true }))
+    expect(root.style.getPropertyValue('--columns')).toBe('2')
+    expect(linkUrls()).toEqual(expected)
+
+    await userEvent.click(screen.getByRole('radio', { name: 'Auto', hidden: true }))
+    expect(root.dataset.columns).toBeUndefined()
+    expect(root.style.getPropertyValue('--columns')).toBe('')
+    expect(linkUrls()).toEqual(expected)
+  })
 
   it('keeps the whole tile one link and names the counts', async () => {
     renderWidget(() => Promise.resolve(Response.json({ up: 12, down: 2 })))

@@ -15,7 +15,6 @@ import {
   createSignal,
   For,
   Match,
-  on,
   onCleanup,
   onMount,
   Show,
@@ -28,7 +27,6 @@ import { filterGroups, topMatch } from './filter'
 import { createPullToReload, type PullToReload } from './pull'
 import { createSettings, type SettingsStore } from './settings'
 import { SettingsPanel } from './SettingsPanel'
-import { keepTilesFitted, packTiles } from './tiles'
 import { createWidgetStore, type WidgetState, type WidgetStore } from './widgets'
 
 const settingsPanelId = 'settings-panel'
@@ -89,7 +87,6 @@ function BookmarkCell(props: {
         classList={{
           top: props.top,
           filtered: props.filtering,
-          'cell-widget': props.bookmark.widget !== undefined,
         }}
         href={props.bookmark.url}
         target={props.store.linkTarget() === 'new' ? '_blank' : undefined}
@@ -141,49 +138,6 @@ function BookmarkCell(props: {
   )
 }
 
-function GroupTiles(props: {
-  group: Group
-  top: Bookmark | undefined
-  filtering: boolean
-  store: SettingsStore
-  widgets: WidgetStore
-}) {
-  const [list, setList] = createSignal<HTMLUListElement>()
-  // The Columns setting caps how many tiles share a row.
-  const maxPerRow = () => {
-    const columns = props.store.settings().columns
-    return columns === 'auto' ? Infinity : columns
-  }
-  // Settings change the row cap and the text. The filter adds the Enter hint.
-  createEffect(
-    on(
-      [list, () => props.group.bookmarks, () => props.store.settings(), () => props.filtering],
-      ([element]) => {
-        if (element) packTiles(element, maxPerRow())
-      },
-    ),
-  )
-  createEffect(() => {
-    const element = list()
-    if (element) onCleanup(keepTilesFitted(element, maxPerRow))
-  })
-  return (
-    <ul class="cells" ref={setList}>
-      <For each={props.group.bookmarks}>
-        {(bookmark) => (
-          <BookmarkCell
-            bookmark={bookmark}
-            top={bookmark === props.top}
-            filtering={props.filtering}
-            store={props.store}
-            widgets={props.widgets}
-          />
-        )}
-      </For>
-    </ul>
-  )
-}
-
 function GroupPanel(props: {
   group: Group
   total: number | undefined
@@ -229,13 +183,19 @@ function GroupPanel(props: {
         </header>
       </Show>
       <Show when={!collapsed()}>
-        <GroupTiles
-          group={props.group}
-          top={props.top}
-          filtering={props.filtering}
-          store={props.store}
-          widgets={props.widgets}
-        />
+        <ul class="cells">
+          <For each={props.group.bookmarks}>
+            {(bookmark) => (
+              <BookmarkCell
+                bookmark={bookmark}
+                top={bookmark === props.top}
+                filtering={props.filtering}
+                store={props.store}
+                widgets={props.widgets}
+              />
+            )}
+          </For>
+        </ul>
       </Show>
     </section>
   )
