@@ -26,7 +26,7 @@ pin is a fast, self-hosted bookmark dashboard. List your links in `pin.yaml`, ke
 - **Icons that just work.** Dashboard Icons, selfh.st, Material Design, Simple Icons or any URL. If an icon fails, a monogram stands in.
 - **Groups and labels.** Flat groups in config order, collapsible per browser. Colored labels show as small tags.
 - **Desktop and phone, equally.** Equal-width columns line up across groups. Phones show two columns when they fit and one on narrower screens. Light and dark themes. Installable as an app, with pull to reload.
-- **Yours, per browser.** Theme, columns, density, link target and descriptions are saved locally. The server knows nothing about viewers.
+- **Yours, per browser.** Theme, columns, density, text size, link target and descriptions are saved locally. The server knows nothing about viewers.
 - **Ships small.** One static binary with the web app embedded, for Linux, macOS and Windows on amd64 and arm64, or a Docker image. Unix socket, subpath and healthcheck built in.
 
 ## Quick start
