@@ -6,11 +6,13 @@ import {
   columnChoices,
   densities,
   linkTargets,
+  textSizes,
   themes,
   type Columns,
   type Density,
   type LinkTarget,
   type SettingsStore,
+  type TextSize,
   type Theme,
 } from './settings'
 
@@ -53,10 +55,11 @@ const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
 const themeLabel = (theme: Theme) => capitalize(theme)
 const themeIcon = (theme: Theme) => {
   const Icon = { system: Monitor, light: Sun, dark: Moon }[theme]
-  return <Icon size={14} stroke-width={1.75} aria-hidden="true" />
+  return <Icon stroke-width={1.75} aria-hidden="true" />
 }
 const columnsLabel = (columns: Columns) => capitalize(String(columns))
 const densityLabel = (density: Density) => capitalize(density)
+const textSizeLabel = (size: TextSize) => (size === 'xl' ? 'XL' : capitalize(size))
 const targetLabel = (target: LinkTarget) => (target === 'new' ? 'New tab' : 'Same tab')
 const descriptionChoices: readonly boolean[] = [true, false]
 
@@ -86,6 +89,13 @@ export function SettingsPanel(props: { store: SettingsStore; id: string }) {
         label={densityLabel}
         value={current().density}
         onChange={(density) => props.store.update({ density })}
+      />
+      <Choice
+        legend="Text size"
+        options={textSizes}
+        label={textSizeLabel}
+        value={current().textSize}
+        onChange={(textSize) => props.store.update({ textSize })}
       />
       <Show when={!props.store.installed}>
         <Choice

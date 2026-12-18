@@ -608,6 +608,22 @@ describe('settings', () => {
     })
   })
 
+  it('applies the text size to the document and survives a reload', async () => {
+    await renderLoaded()
+    const root = document.documentElement
+    expect(root.dataset.textSize).toBe('default')
+
+    await userEvent.click(screen.getByRole('radio', { name: 'XL', hidden: true }))
+    expect(root.dataset.textSize).toBe('xl')
+
+    cleanup()
+    await renderLoaded()
+    expect(root.dataset.textSize).toBe('xl')
+    expect(screen.getByRole<HTMLInputElement>('radio', { name: 'XL', hidden: true }).checked).toBe(
+      true,
+    )
+  })
+
   it('does not treat typing inside the panel as filtering', async () => {
     await renderLoaded()
     fireEvent.keyDown(screen.getByRole('radio', { name: 'Dark', hidden: true }), { key: 'x' })

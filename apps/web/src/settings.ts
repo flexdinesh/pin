@@ -3,12 +3,14 @@ import { createEffect, createSignal, onCleanup, type Accessor } from 'solid-js'
 export type Theme = 'system' | 'light' | 'dark'
 export type Columns = 'auto' | 1 | 2 | 3 | 4 | 5 | 6
 export type Density = 'comfortable' | 'compact'
+export type TextSize = 'small' | 'default' | 'large' | 'xl'
 export type LinkTarget = 'new' | 'same'
 
 export type Settings = {
   theme: Theme
   columns: Columns
   density: Density
+  textSize: TextSize
   linkTarget: LinkTarget
   showDescriptions: boolean
 }
@@ -16,12 +18,14 @@ export type Settings = {
 export const themes: readonly Theme[] = ['system', 'light', 'dark']
 export const columnChoices: readonly Columns[] = ['auto', 1, 2, 3, 4, 5, 6]
 export const densities: readonly Density[] = ['comfortable', 'compact']
+export const textSizes: readonly TextSize[] = ['small', 'default', 'large', 'xl']
 export const linkTargets: readonly LinkTarget[] = ['new', 'same']
 
 export const defaultSettings: Settings = {
   theme: 'system',
   columns: 'auto',
   density: 'comfortable',
+  textSize: 'default',
   linkTarget: 'new',
   showDescriptions: true,
 }
@@ -49,6 +53,7 @@ export function parseSettings(raw: string | null): Settings {
     theme: pick(themes, entries.get('theme'), defaultSettings.theme),
     columns: pick(columnChoices, entries.get('columns'), defaultSettings.columns),
     density: pick(densities, entries.get('density'), defaultSettings.density),
+    textSize: pick(textSizes, entries.get('textSize'), defaultSettings.textSize),
     linkTarget: pick(linkTargets, entries.get('linkTarget'), defaultSettings.linkTarget),
     showDescriptions:
       typeof showDescriptions === 'boolean' ? showDescriptions : defaultSettings.showDescriptions,
@@ -90,6 +95,7 @@ function applyToDocument(settings: Settings): void {
   applyThemeColor(settings.theme)
 
   root.dataset.density = settings.density
+  root.dataset.textSize = settings.textSize
 
   if (settings.columns === 'auto') {
     delete root.dataset.columns

@@ -142,7 +142,7 @@ function BookmarkCell(props: {
           {/* CSS shows it on the cell Enter would open: the top match or the focused cell. */}
           <Show when={props.filtering}>
             <kbd class="enter-hint" aria-hidden="true">
-              <CornerDownLeft size={13} stroke-width={1.75} />
+              <CornerDownLeft stroke-width={1.75} />
             </kbd>
           </Show>
         </span>
@@ -188,9 +188,9 @@ function GroupPanel(props: {
             >
               <Show
                 when={collapsed()}
-                fallback={<ChevronDown size={14} stroke-width={1.75} aria-hidden="true" />}
+                fallback={<ChevronDown stroke-width={1.75} aria-hidden="true" />}
               >
-                <ChevronRight size={14} stroke-width={1.75} aria-hidden="true" />
+                <ChevronRight stroke-width={1.75} aria-hidden="true" />
               </Show>
               {props.group.name}
             </button>
@@ -286,15 +286,15 @@ function PullIndicator(props: { pull: PullToReload }) {
     >
       <Switch>
         <Match when={props.pull.phase() === 'reloading'}>
-          <RotateCw size={16} stroke-width={1.75} />
+          <RotateCw stroke-width={1.75} />
           Reloading
         </Match>
         <Match when={props.pull.phase() === 'armed'}>
-          <ArrowUp size={16} stroke-width={1.75} />
+          <ArrowUp stroke-width={1.75} />
           Release to reload
         </Match>
         <Match when={true}>
-          <ArrowDown size={16} stroke-width={1.75} />
+          <ArrowDown stroke-width={1.75} />
           Pull to reload
         </Match>
       </Switch>
@@ -421,7 +421,7 @@ export function App() {
     <>
       <header class="bar">
         <h1 class="title">
-          <House size={17} stroke-width={1.75} aria-hidden="true" />
+          <House stroke-width={1.75} aria-hidden="true" />
           <span class="title-separator" aria-hidden="true">
             /
           </span>
@@ -435,10 +435,10 @@ export function App() {
           aria-label="Settings"
           popovertarget={settingsPanelId}
         >
-          <SettingsIcon size={17} stroke-width={1.75} aria-hidden="true" />
+          <SettingsIcon stroke-width={1.75} aria-hidden="true" />
         </button>
         <div class="filter" role="search">
-          <Search size={16} stroke-width={1.75} aria-hidden="true" />
+          <Search stroke-width={1.75} aria-hidden="true" />
           <input
             ref={setInput}
             type="text"
@@ -472,7 +472,7 @@ export function App() {
               aria-label="Clear filter"
               onClick={clearAndFocus}
             >
-              <X size={16} stroke-width={1.75} aria-hidden="true" />
+              <X stroke-width={1.75} aria-hidden="true" />
             </button>
           </Show>
         </div>

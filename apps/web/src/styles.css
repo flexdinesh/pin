@@ -16,34 +16,55 @@
   --accent-line: light-dark(#b4530980, #fbbf2466);
   --icon-halo: light-dark(#0b0d1499, #e4e8f799);
 
-  --cell-min: 224px;
+  /* Every size below is in rem, so the whole interface scales with the text.
+     Borders, focus rings and the 44px touch minimum are the only fixed lengths. */
+
+  /* Type: primary for what is read first, secondary beside it, small for labels and counts. */
+  --font-primary: 0.9375rem;
+  --font-secondary: 0.8125rem;
+  --font-small: 0.75rem;
+
+  /* Spacing, named by its px size at the default 16px root. */
+  --space-2: 0.125rem;
+  --space-4: 0.25rem;
+  --space-6: 0.375rem;
+  --space-8: 0.5rem;
+  --space-10: 0.625rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;
+
+  /* Interface glyphs. Bookmark logos use --logo-size. */
+  --glyph-large: 1.125rem;
+  --glyph-medium: 1rem;
+  --glyph-small: 0.875rem;
+
+  --touch-target: max(44px, 2.75rem);
+  --control-height: 2.25rem;
+  --control-height-small: 2rem;
+  --title-height: 2.25rem;
+  --group-header-height: 2rem;
+
+  --logo-size: 1.5rem;
+  --cell-min: 14rem;
   --cell-track: var(--cell-min);
-  --cell-padding: 9px 14px;
-  --cell-gap: 12px;
-  --readout-inline: 10px;
-  --readout-width: 84px;
-  --tile-gutter: 8px;
-  --icon-size: 26px;
-  --gutter: clamp(16px, 2vw, 24px);
+  --cell-padding: var(--space-8) var(--space-12);
+  --cell-gap: var(--space-12);
+  --readout-inline: var(--space-10);
+  --readout-width: 5.25rem;
+  --tile-gutter: var(--space-8);
+  --group-gap: var(--space-20);
+  --gutter: clamp(var(--space-16), 2vw, var(--space-24));
   --gutter-start: max(var(--gutter), env(safe-area-inset-left));
   --gutter-end: max(var(--gutter), env(safe-area-inset-right));
-  --font-title: 0.875rem;
-  --font-body: 0.875rem;
-  --font-description: 0.78125rem;
-  --font-control: 0.75rem;
-  --font-label: 0.6875rem;
-  --font-legend: 0.65625rem;
-  --font-count: 0.6875rem;
-  --font-figure: 0.875rem;
-  --nav-icon-size: 1.0625rem;
-  --search-icon-size: 1rem;
-  --bar-control-height: 2.125rem;
-  --filter-height: 2.125rem;
-  --bar-row-height: max(var(--bar-control-height), var(--filter-height));
-  --bar-height: calc(var(--bar-row-height) + 21px + env(safe-area-inset-top));
+
+  --bar-padding: var(--space-10);
+  --bar-rows: max(var(--title-height), var(--control-height));
+  --bar-height: calc(var(--bar-rows) + 2 * var(--bar-padding) + 1px + env(safe-area-inset-top));
 
   /* Keeps a focused link clear of the sticky bar. */
-  scroll-padding-top: calc(var(--bar-height) + 8px);
+  scroll-padding-top: calc(var(--bar-height) + var(--space-8));
 
   font-family: 'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 100%;
@@ -63,12 +84,25 @@
 }
 
 :root[data-density='compact'] {
-  --cell-min: 190px;
-  --cell-padding: 7px 10px;
-  --cell-gap: 9px;
-  --readout-inline: 8px;
-  --readout-width: 76px;
-  --icon-size: 20px;
+  --logo-size: 1.25rem;
+  --cell-min: 11.875rem;
+  --cell-padding: var(--space-6) var(--space-10);
+  --cell-gap: var(--space-8);
+  --readout-inline: var(--space-8);
+  --readout-width: 4.75rem;
+}
+
+/* Text size scales the root, on top of the browser's own text setting. */
+:root[data-text-size='small'] {
+  font-size: 93.75%;
+}
+
+:root[data-text-size='large'] {
+  font-size: 112.5%;
+}
+
+:root[data-text-size='xl'] {
+  font-size: 125%;
 }
 
 /* A chosen column count caps the grid. Allow for fractional track rounding. */
@@ -89,7 +123,7 @@ body {
   margin: 0;
   min-height: 100dvh;
   background: var(--bg);
-  font-size: var(--font-body);
+  font-size: var(--font-primary);
 }
 
 ::selection {
@@ -143,10 +177,11 @@ input {
   top: 0;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(max-content, 1fr) minmax(0, 420px) 1fr;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, 26.25rem) 1fr;
   align-items: center;
-  gap: 8px 16px;
-  padding: calc(10px + env(safe-area-inset-top)) var(--gutter-end) 10px var(--gutter-start);
+  gap: var(--space-8) var(--space-16);
+  padding: calc(var(--bar-padding) + env(safe-area-inset-top)) var(--gutter-end) var(--bar-padding)
+    var(--gutter-start);
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
@@ -154,9 +189,9 @@ input {
 .title {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   min-width: 0;
-  font-size: var(--font-title);
+  font-size: var(--font-primary);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -179,8 +214,8 @@ input {
 
 .title > .lucide,
 .bar > .icon-button > .lucide {
-  width: var(--nav-icon-size);
-  height: var(--nav-icon-size);
+  width: var(--glyph-large);
+  height: var(--glyph-large);
 }
 
 .filter {
@@ -189,18 +224,12 @@ input {
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: var(--filter-height);
-  padding-inline: 10px 2px;
+  gap: var(--space-8);
+  height: var(--control-height);
+  padding-inline: var(--space-10) var(--space-2);
   background: var(--panel);
   border: 1px solid var(--border-strong);
   color: var(--text-3);
-}
-
-.filter > .lucide,
-.filter-clear > .lucide {
-  width: var(--search-icon-size);
-  height: var(--search-icon-size);
 }
 
 .filter:focus-within {
@@ -225,7 +254,7 @@ input {
 }
 
 .filter-count {
-  font-size: var(--font-count);
+  font-size: var(--font-small);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -234,8 +263,8 @@ input {
   display: grid;
   place-items: center;
   flex: none;
-  width: 28px;
-  height: 28px;
+  width: 1.75rem;
+  height: 1.75rem;
   padding: 0;
   border: 0;
   background: none;
@@ -249,16 +278,16 @@ input {
 }
 
 .icon-button {
-  --icon-button-size: var(--bar-control-height);
-
   display: grid;
   place-items: center;
   justify-self: end;
-  width: var(--icon-button-size);
-  height: var(--icon-button-size);
+  width: var(--control-height);
+  height: var(--control-height);
+  /* On touch the target is taller than the title row, so it overlaps the bar's padding. */
+  margin-block: calc((var(--title-height) - var(--control-height)) / 2);
   /* Lines the glyph up with the content edge, as the home icon is on the left. */
   margin-inline-end: max(
-    calc((var(--nav-icon-size) - var(--icon-button-size)) / 2),
+    calc((var(--glyph-large) - var(--control-height)) / 2),
     calc(2px - var(--gutter-end))
   );
   padding: 0;
@@ -279,8 +308,15 @@ input {
 .lucide {
   display: block;
   flex: none;
+  width: var(--glyph-medium);
+  height: var(--glyph-medium);
   stroke-linecap: square;
   stroke-linejoin: miter;
+}
+
+:is(.segment, .group-toggle, .enter-hint) .lucide {
+  width: var(--glyph-small);
+  height: var(--glyph-small);
 }
 
 /* Settings */
@@ -288,9 +324,9 @@ input {
 .settings {
   position: fixed;
   inset: var(--bar-height) var(--gutter-end) auto auto;
-  width: 348px;
+  width: 22rem;
   max-width: calc(100vw - 2 * var(--gutter));
-  max-height: calc(100dvh - var(--bar-height) - 15px);
+  max-height: calc(100dvh - var(--bar-height) - var(--space-16));
   margin: 0;
   padding: 0;
   overflow-y: auto;
@@ -301,7 +337,7 @@ input {
 
 .choice {
   container-type: inline-size;
-  padding: 12px 14px 14px;
+  padding: var(--space-12);
   border-bottom: 1px solid var(--border);
 }
 
@@ -312,9 +348,9 @@ input {
 .choice legend {
   float: left;
   width: 100%;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-8);
   padding: 0;
-  font-size: var(--font-legend);
+  font-size: var(--font-small);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-3);
@@ -350,10 +386,10 @@ input {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 30px;
-  padding-inline: 2px;
-  font-size: var(--font-control);
+  gap: var(--space-6);
+  min-height: var(--control-height-small);
+  padding-inline: var(--space-2);
+  font-size: var(--font-secondary);
   color: var(--text-2);
   text-align: center;
   overflow-wrap: anywhere;
@@ -392,11 +428,11 @@ input {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-8);
   overflow: hidden;
   background: var(--bg);
   color: var(--text-2);
-  font-size: var(--font-control);
+  font-size: var(--font-secondary);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -404,12 +440,6 @@ input {
 .pull.armed,
 .pull.reloading {
   color: var(--text);
-}
-
-.pull > .lucide {
-  flex: none;
-  width: var(--search-icon-size);
-  height: var(--search-icon-size);
 }
 
 .pull.settling {
@@ -425,14 +455,14 @@ input {
 .groups {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--group-gap);
   padding: var(--gutter);
   padding-inline: var(--gutter-start) var(--gutter-end);
   padding-bottom: max(var(--gutter), env(safe-area-inset-bottom));
 }
 
 .group.collapsed + .group.collapsed {
-  margin-top: calc(var(--tile-gutter) - 20px);
+  margin-top: calc(var(--tile-gutter) - var(--group-gap));
 }
 
 .group-header {
@@ -440,10 +470,11 @@ input {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-12);
+  min-height: var(--group-header-height);
   margin-bottom: var(--tile-gutter);
-  /* The chevron's glyph sits inside its box, so its ink lines up with the 14px inset. */
-  padding: 7px 14px 7px 9px;
+  /* The chevron's glyph sits inside its box, so its ink lines up with the tiles' inset. */
+  padding: var(--space-4) var(--space-12) var(--space-4) var(--space-8);
   background: var(--strip);
   border: 1px solid var(--border);
   color: var(--text-2);
@@ -461,12 +492,12 @@ input {
 .group-toggle {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-6);
   min-width: 0;
   padding: 0;
   background: none;
   border: 0;
-  font-size: var(--font-label);
+  font-size: var(--font-small);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-align: start;
@@ -511,7 +542,7 @@ input {
 }
 
 .group-count {
-  font-size: var(--font-count);
+  font-size: var(--font-small);
   font-variant-numeric: tabular-nums;
   color: var(--text-3);
 }
@@ -567,9 +598,9 @@ input {
   flex: 1;
   min-width: 0;
   display: grid;
-  grid-template-columns: var(--icon-size) minmax(0, 1fr);
+  grid-template-columns: var(--logo-size) minmax(0, 1fr);
   align-items: center;
-  gap: 4px var(--cell-gap);
+  gap: var(--space-4) var(--cell-gap);
   padding: var(--cell-padding);
 }
 
@@ -584,10 +615,10 @@ input {
   display: grid;
   grid-template-columns: auto auto;
   grid-template-rows: 1fr 1fr;
-  column-gap: 6px;
+  column-gap: var(--space-6);
   min-width: var(--readout-width);
   border-left: 1px solid var(--border);
-  font-size: var(--font-count);
+  font-size: var(--font-small);
   color: var(--text-2);
 }
 
@@ -620,7 +651,7 @@ input {
 .readout-value {
   grid-area: 1 / 2;
   justify-self: end;
-  font-size: var(--font-figure);
+  font-size: var(--font-primary);
   font-weight: 600;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
@@ -657,8 +688,6 @@ input {
 .readout-off-icon {
   display: none;
   place-self: center;
-  width: 15px;
-  height: 15px;
 }
 
 .cell-text {
@@ -677,7 +706,7 @@ input {
 }
 
 .cell-description {
-  font-size: var(--font-description);
+  font-size: var(--font-secondary);
   color: var(--text-2);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -688,17 +717,17 @@ input {
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 0 5px;
+  gap: var(--space-4);
+  padding: 0 var(--space-4);
   border: 1px solid var(--border-strong);
-  font-size: var(--font-count);
+  font-size: var(--font-small);
   color: var(--text-2);
 }
 
 .tag-color {
   flex: none;
-  width: 6px;
-  height: 6px;
+  width: var(--space-6);
+  height: var(--space-6);
 }
 
 .tag-name {
@@ -709,7 +738,7 @@ input {
 }
 
 .enter-hint {
-  padding: 2px 4px;
+  padding: var(--space-2) var(--space-4);
   border: 1px solid var(--accent-line);
   color: var(--accent);
 }
@@ -745,12 +774,12 @@ input {
 /* Arrows stand in for the words, which stay for screen readers, so the name keeps its room. */
 @container (width < 15rem) {
   .readout {
-    --readout-inline: 8px;
+    --readout-inline: var(--space-8);
     min-width: 0;
   }
 
   .readout-off {
-    min-width: 40px;
+    min-width: 2.5rem;
   }
 
   .cell:has(.readout) .cell-description {
@@ -773,18 +802,20 @@ input {
   }
 }
 
-@container (width < 224px) {
+@container (width < 14rem) {
   .cell-main {
-    padding-inline: 9px;
-    column-gap: 8px;
+    padding-inline: var(--space-10);
+    column-gap: var(--space-8);
   }
 }
 
 .icon {
   display: grid;
+  /* Fixed tracks, so a tall logo shrinks to the box instead of growing past it. */
+  grid-template: 100% / 100%;
   place-items: center;
-  width: var(--icon-size);
-  height: var(--icon-size);
+  width: var(--logo-size);
+  height: var(--logo-size);
 }
 
 .icon img {
@@ -811,7 +842,7 @@ input {
   width: 100%;
   height: 100%;
   border: 1px solid var(--border-strong);
-  font-size: calc(var(--icon-size) * 0.5);
+  font-size: calc(var(--logo-size) * 0.5);
   font-weight: 600;
   color: var(--text-2);
 }
@@ -822,8 +853,8 @@ input {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  padding: 20px;
+  gap: var(--space-8);
+  padding: var(--space-20);
   background: var(--panel);
   border: 1px solid var(--border);
   color: var(--text-2);
@@ -836,9 +867,9 @@ input {
 }
 
 .button {
-  min-height: 34px;
-  margin-top: 4px;
-  padding-inline: 12px;
+  min-height: var(--control-height);
+  margin-top: var(--space-4);
+  padding-inline: var(--space-12);
   background: transparent;
   border: 1px solid var(--border-strong);
   cursor: pointer;
@@ -848,26 +879,19 @@ input {
   background: var(--hover);
 }
 
-/* Readable text and targets on phones and touch devices, including landscape. */
+/* Touch changes target sizes only. Type, glyphs and spacing stay the same everywhere. */
 
 @media (max-width: 640px), (pointer: coarse) {
   :root {
-    --font-title: 1.0625rem;
-    --font-body: 1.0625rem;
-    --font-description: 0.9375rem;
-    --font-control: 1rem;
-    --font-label: 0.8125rem;
-    --font-legend: 0.8125rem;
-    --font-count: 0.8125rem;
-    --font-figure: 1.0625rem;
-    --nav-icon-size: 1.375rem;
-    --search-icon-size: 1.25rem;
-    --bar-control-height: max(44px, 2.75rem);
-    --filter-height: max(46px, 2.875rem);
+    --control-height: var(--touch-target);
+    --control-height-small: var(--touch-target);
+    /* With the gap beside it, the bar still gives a full touch target. */
+    --group-header-height: max(2.25rem, calc(var(--touch-target) - var(--tile-gutter)));
   }
 
-  .segment span {
-    min-height: 44px;
+  /* iOS zooms the page when a focused field's text is under 16px. */
+  .filter input {
+    font-size: max(16px, var(--font-primary));
   }
 
   .filter {
@@ -879,12 +903,11 @@ input {
     height: 44px;
   }
 
-  .button {
-    min-height: 44px;
-  }
-
-  .group-header {
-    min-height: 44px;
+  /* Reaches half the gap on each side, past the header's 1px border. */
+  .group-toggle::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--tile-gutter) / -2 - 1px) 0;
   }
 }
 
@@ -910,11 +933,8 @@ input {
 
 @media (max-width: 640px) {
   :root {
-    --cell-min: max(160px, (100% - var(--tile-gutter)) / 2);
-    --icon-size: 22px;
-    --bar-height: calc(
-      var(--bar-control-height) + var(--filter-height) + 29px + env(safe-area-inset-top)
-    );
+    --cell-min: max(10rem, (100% - var(--tile-gutter)) / 2);
+    --bar-rows: calc(var(--title-height) + var(--space-8) + var(--control-height));
   }
 
   .bar {
@@ -941,7 +961,7 @@ input {
   }
 
   :root[data-density='compact'] {
-    --cell-min: max(150px, (100% - var(--tile-gutter)) / 2);
+    --cell-min: max(9.375rem, (100% - var(--tile-gutter)) / 2);
   }
 }
 

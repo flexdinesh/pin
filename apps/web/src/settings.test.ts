@@ -1,10 +1,14 @@
 import { createRoot } from 'solid-js'
 import { describe, expect, it, vi } from 'vitest'
-import { createSettings, defaultSettings, parseSettings, storageKey } from './settings'
+import { createSettings, defaultSettings, parseSettings, storageKey, textSizes } from './settings'
 
 describe('parseSettings', () => {
   it('uses defaults when nothing is stored', () => {
     expect(parseSettings(null)).toEqual(defaultSettings)
+  })
+
+  it.each(textSizes)('restores text size %s', (textSize) => {
+    expect(parseSettings(JSON.stringify({ textSize })).textSize).toBe(textSize)
   })
 
   it.each(['not json', '42', 'null', '"x"'])('uses defaults for corrupt value %s', (raw) => {
@@ -12,7 +16,13 @@ describe('parseSettings', () => {
   })
 
   it('keeps valid fields and replaces invalid ones', () => {
-    const raw = JSON.stringify({ theme: 'dark', columns: 9, density: 'x', showDescriptions: false })
+    const raw = JSON.stringify({
+      theme: 'dark',
+      columns: 9,
+      density: 'x',
+      textSize: 'huge',
+      showDescriptions: false,
+    })
     expect(parseSettings(raw)).toEqual({
       ...defaultSettings,
       theme: 'dark',
