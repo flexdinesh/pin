@@ -23,6 +23,7 @@ The cog sets these. Each browser keeps its own settings.
 | Theme | System, light, dark |
 | Columns | Auto fits as many equal columns as space allows. Choose 1 to 6 to set a maximum. |
 | Density | Comfortable, compact |
+| Text size | Small, default, large, XL. Scales the whole page, including spacing and icons, on top of your browser's text size. |
 | Open links | New tab, same tab |
 | Descriptions | Show, hide |
 

@@ -16,94 +16,101 @@ colors:
   accent-wash: "light-dark(#b4530912, #fbbf241a)"
   accent-line: "light-dark(#b4530980, #fbbf2466)"
   icon-halo: "light-dark(#0b0d1499, #e4e8f799)"
-# Desktop defaults; mobile overrides and browser-default px equivalents are in Typography.
+# One scale on every device. px equivalents are in Typography.
 typography:
   title:
     fontFamily: "'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "0.875rem"
+    fontSize: "0.9375rem"
     fontWeight: 600
     lineHeight: 1.4
   body:
     fontFamily: "'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "0.875rem"
+    fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.4
   name:
     fontFamily: "'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "0.875rem"
+    fontSize: "0.9375rem"
     fontWeight: 500
     lineHeight: 1.4
   description:
     fontFamily: "'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "0.78125rem"
+    fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.4
   control:
     fontFamily: "'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "0.75rem"
+    fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.4
   label:
     fontFamily: "'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "0.6875rem"
+    fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "0.1em"
   legend:
     fontFamily: "'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "0.65625rem"
+    fontSize: "0.75rem"
     fontWeight: 400
     lineHeight: 1.4
     letterSpacing: "0.1em"
   count:
     fontFamily: "'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "0.6875rem"
+    fontSize: "0.75rem"
     fontWeight: 400
     lineHeight: 1.4
     fontFeature: "'tnum'"
   figure:
     fontFamily: "'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "0.875rem"
+    fontSize: "0.9375rem"
     fontWeight: 600
     lineHeight: 1.2
     fontFeature: "'tnum'"
 rounded:
   none: "0px"
 spacing:
-  gutter: "clamp(16px, 2vw, 24px)"
-  inline: "8px"
-  group-gap: "20px"
-  tile-gutter: "8px"
-  panel-inline: "14px"
-  cell-padding: "9px 14px"
-  cell-padding-compact: "7px 10px"
-  cell-gap: "12px"
-  cell-gap-compact: "9px"
-  cell-min: "224px"
-  cell-min-compact: "190px"
-  readout-width: "84px"
-  readout-width-compact: "76px"
-  readout-inline: "10px"
-  readout-inline-compact: "8px"
-# Desktop defaults unless a shared CSS dimension is referenced; mobile behavior is below.
+  "2": "0.125rem"
+  "4": "0.25rem"
+  "6": "0.375rem"
+  "8": "0.5rem"
+  "10": "0.625rem"
+  "12": "0.75rem"
+  "16": "1rem"
+  "20": "1.25rem"
+  "24": "1.5rem"
+  gutter: "clamp(1rem, 2vw, 1.5rem)"
+  group-gap: "1.25rem"
+  tile-gutter: "0.5rem"
+  cell-padding: "0.5rem 0.75rem"
+  cell-padding-compact: "0.375rem 0.625rem"
+  cell-gap: "0.75rem"
+  cell-gap-compact: "0.5rem"
+  cell-min: "14rem"
+  cell-min-compact: "11.875rem"
+  readout-width: "5.25rem"
+  readout-width-compact: "4.75rem"
+  readout-inline: "0.625rem"
+  readout-inline-compact: "0.5rem"
+# Pointer defaults; touch raises the control tokens to 44px, as Layout describes.
 components:
   bar:
     backgroundColor: "{colors.bg}"
     textColor: "{colors.text}"
     typography: "{typography.title}"
-    padding: "calc(10px + env(safe-area-inset-top)) var(--gutter-end) 10px var(--gutter-start)"
+    padding: "calc(var(--bar-padding) + env(safe-area-inset-top)) var(--gutter-end) var(--bar-padding) var(--gutter-start)"
   filter:
     backgroundColor: "{colors.panel}"
     textColor: "{colors.text}"
     typography: "{typography.body}"
     rounded: "{rounded.none}"
-    height: "var(--filter-height)"
-    padding: "0 2px 0 10px"
+    height: "var(--control-height)"
+    padding: "0 0.125rem 0 0.625rem"
   icon-button:
     backgroundColor: "transparent"
     textColor: "{colors.text-2}"
     rounded: "{rounded.none}"
-    size: "var(--bar-control-height)"
+    size: "var(--control-height)"
   icon-button-hover:
     backgroundColor: "{colors.hover}"
     textColor: "{colors.text}"
@@ -112,8 +119,8 @@ components:
     textColor: "{colors.text}"
     typography: "{typography.body}"
     rounded: "{rounded.none}"
-    height: "34px"
-    padding: "0 12px"
+    height: "var(--control-height)"
+    padding: "0 0.75rem"
   button-hover:
     backgroundColor: "{colors.hover}"
   segment:
@@ -131,7 +138,7 @@ components:
     backgroundColor: "{colors.strip}"
     textColor: "{colors.text-2}"
     typography: "{typography.label}"
-    padding: "7px 14px"
+    padding: "0.25rem 0.75rem 0.25rem 0.5rem"
   cell:
     backgroundColor: "{colors.panel}"
     textColor: "{colors.text}"
@@ -148,17 +155,17 @@ components:
   enter-hint:
     textColor: "{colors.accent}"
     rounded: "{rounded.none}"
-    padding: "2px 4px"
+    padding: "0.125rem 0.25rem"
   tag:
     textColor: "{colors.text-2}"
     typography: "{typography.count}"
     rounded: "{rounded.none}"
-    padding: "0 5px"
+    padding: "0 0.25rem"
   readout:
     textColor: "{colors.text-2}"
     typography: "{typography.count}"
     rounded: "{rounded.none}"
-    padding: "0 10px"
+    padding: "0 0.625rem"
     width: "{spacing.readout-width}"
   readout-figure:
     textColor: "{colors.text}"
@@ -168,17 +175,17 @@ components:
   monogram:
     textColor: "{colors.text-2}"
     rounded: "{rounded.none}"
-    size: "26px"
+    size: "1.5rem"
   settings-panel:
     backgroundColor: "{colors.panel}"
     textColor: "{colors.text}"
     rounded: "{rounded.none}"
-    width: "348px"
+    width: "22rem"
   notice:
     backgroundColor: "{colors.panel}"
     textColor: "{colors.text-2}"
     rounded: "{rounded.none}"
-    padding: "20px"
+    padding: "1.25rem"
 ---
 
 # Design System: pin
@@ -195,7 +202,7 @@ This system rejects sidebars, free-standing stat cards, hero headers, and soft s
 
 **Key Characteristics:**
 
-- Equal-width columns across groups, 8px gaps and left-aligned partial rows
+- Equal-width columns across groups, 0.5rem gaps and left-aligned partial rows
 - Neutral title bars with a small tracked uppercase group name and a tabular count
 - Zero radius on every surface and control
 - One amber accent, reserved for focus, top match, and selected settings
@@ -244,30 +251,38 @@ Cool neutrals tinted slightly toward blue, plus one amber that is darker and bur
 
 ### Hierarchy
 
-The root stays at `100%` to honor browser text settings; the Body role is applied on `body`. All role sizes use rem. Desktop sizes remain unchanged at the browser default of 16px. The mobile scale applies at `max-width: 640px` **or** `pointer: coarse`, including touch devices in landscape. The px equivalents below assume that browser default; they grow with the user's text setting.
+Three sizes carry nine roles, and they are the same on every device. Roles that share a size differ by weight, case and tone. The px values assume the browser's default 16px root.
 
-| Role | CSS token | Desktop rem (px) | Mobile rem (px) |
-| --- | --- | --- | --- |
-| Title | `--font-title` | 0.875rem (14px) | 1.0625rem (17px) |
-| Body / Name | `--font-body` | 0.875rem (14px) | 1.0625rem (17px) |
-| Description | `--font-description` | 0.78125rem (12.5px) | 0.9375rem (15px) |
-| Control | `--font-control` | 0.75rem (12px) | 1rem (16px) |
-| Label | `--font-label` | 0.6875rem (11px) | 0.8125rem (13px) |
-| Legend | `--font-legend` | 0.65625rem (10.5px) | 0.8125rem (13px) |
-| Count / Tag | `--font-count` | 0.6875rem (11px) | 0.8125rem (13px) |
-| Figure | `--font-figure` | 0.875rem (14px) | 1.0625rem (17px) |
+| Token | rem (px) | Roles |
+| --- | --- | --- |
+| `--font-primary` | 0.9375rem (15px) | Title, Body, Name, Figure |
+| `--font-secondary` | 0.8125rem (13px) | Description, Control |
+| `--font-small` | 0.75rem (12px) | Label, Legend, Count, Tag |
+
+Nothing is set below 12px at the default size. The filter's input is the one exception to the scale: on touch it is never under 16px, because iOS zooms the page when a smaller field takes focus.
+
+**Text size.** A setting scales the root, so type, spacing, glyphs and columns grow together. It is a percentage, so it multiplies the browser's own text setting instead of replacing it.
+
+| Setting | Root | Primary / secondary / small |
+| --- | --- | --- |
+| Small | 93.75% | 14 / 12.2 / 11.3px |
+| Default | 100% | 15 / 13 / 12px |
+| Large | 112.5% | 16.9 / 14.6 / 13.5px |
+| XL | 125% | 18.8 / 16.3 / 15px |
 
 - **Title** (600, 1.4): The config title in the bar and the first line of a notice. The system has no display or headline size.
-- **Body** (400, 1.4): Filter text, notice copy, and button labels. The filter inherits the primary Body size, including 17px on mobile.
+- **Body** (400, 1.4): Filter text, notice copy, and button labels.
 - **Name** (500, 1.4): Link names, on one line with an ellipsis when the text overflows. Hovering the name shows it in full.
 - **Description** (400, 1.4) One line below the name, with an ellipsis when the text overflows.
 - **Control** (400, 1.4): Segment labels, stepping to 600 when selected. Labels can wrap as text grows.
 - **Label** (600, 0.1em, uppercase): Group names in title bars.
 - **Legend** (400, 0.1em, uppercase): The name of a settings group.
 - **Count** (400, tabular numerals): Group counts, the filter's match count, label tags, which keep the name as written, and readout labels.
-- **Figure** (600, 1.2, tabular numerals): A widget's live counts, and nothing else. It matches the Body size, so two rows of figures fit the height of a name and description.
+- **Figure** (600, 1.2, tabular numerals): A widget's live counts, and nothing else. It shares the primary size, so two rows of figures fit the height of a name and description.
 
 ### Named Rules
+
+**The Three Sizes Rule.** Text uses one of the three font tokens. A new role picks a size and earns its difference through weight, case or tone, never a fourth size or a per-device override.
 
 **The One Family Rule.** IBM Plex Sans carries every role. Hierarchy comes from weight and small size steps, never a second face.
 
@@ -277,19 +292,33 @@ The root stays at `100%` to honor browser text settings; the Body role is applie
 
 ## Layout
 
-A single full-width column of groups in config order, with a gutter of 16px to 24px and 20px between groups. There is no sidebar and no maximum content width: the grid fills the window.
+Lengths are in rem and repeated ones come from shared tokens, so the interface keeps its proportions at any text size. Spacing tokens are named by their px size at the default root: `--space-2` through `--space-24`. Only hairlines, focus rings, the 44px touch minimum and the 640px breakpoint are fixed in px. The px values below assume the default root.
 
-The sticky bar is a three-track grid: title at left, filter in the middle at up to 420px, settings control at far right. At 640px and below, the filter drops to its own full-width row under the title and settings control. The settings control comes before the filter in the DOM and is placed by the grid, so Tab from the filter reaches the results directly. The document's top scroll padding follows the bar's height, so a focused link never sits under it.
+| Token | Size | Used by |
+| --- | --- | --- |
+| `--glyph-large` | 1.125rem (18px) | Home and settings glyphs |
+| `--glyph-medium` | 1rem (16px) | Search, clear, pull and unplugged glyphs |
+| `--glyph-small` | 0.875rem (14px) | Chevrons, theme glyphs, Enter hint |
+| `--logo-size` | 1.5rem (24px), 1.25rem (20px) in Compact | Bookmark logos and monograms |
+| `--control-height` | 2.25rem (36px), 2.75rem (44px) on touch | Filter, settings button, text button |
+| `--control-height-small` | 2rem (32px), 2.75rem (44px) on touch | Settings choices |
+| `--group-header-height` | 2rem (32px), 2.25rem (36px) on touch | Group title bars |
 
-The shared bar height derives from the control and filter dimensions: their maximum plus 21px and the top safe-area inset in one row; their sum plus 29px and the top inset in two rows. The settings popover uses that same height for its top offset and available height. The viewport uses `viewport-fit=cover`. Header and content side gutters take the larger of the normal gutter and each side's safe-area inset; the header adds the top inset, and content bottom padding takes the larger of its gutter and the bottom inset. The phone bottom sheet adds bottom and side safe-area padding and leaves at least 16px or the top inset above its maximum height.
+"Touch" means 640px and below **or** a coarse pointer, including touch devices in landscape. It changes target sizes only.
 
-All groups use the same CSS Grid `auto-fill` layout with equal-width columns and 8px gaps. Bookmarks fill one cell each from left to right in config order. Tab and screen readers follow that order. Tiles stretch to match the tallest tile in their row. Partial rows stay left-aligned, with empty cells on the right.
+A single full-width column of groups in config order, with a gutter of 1rem to 1.5rem and 1.25rem between groups. There is no sidebar and no maximum content width: the grid fills the window.
 
-With Columns set to Auto, the minimum column width is 224px in Comfortable and 190px in Compact. At 640px and below, the minimums drop to 160px and 150px respectively. Phones show at most two columns and fall back to one when two no longer fit. An explicit Columns setting caps the count.
+The sticky bar is a three-track grid: title at left, filter in the middle at up to 26.25rem, settings control at far right. At 640px and below, the filter drops to its own full-width row under the title and settings control. The settings control comes before the filter in the DOM and is placed by the grid, so Tab from the filter reaches the results directly. The document's top scroll padding follows the bar's height, so a focused link never sits under it.
 
-Density is one switch, not many: compact tightens the cell padding, gap, minimum track, and icon together. It never reduces role font sizes. Spacing otherwise steps through 8px inside controls and between tiles, 12px between cell contents, 20px between groups, and 14px as the inline inset of title bars.
+The shared bar height is its rows plus 0.625rem of padding above and below, its 1px border and the top safe-area inset. In one row, the rows are the taller of the title row and the control height. In two rows, they are the title row, a 0.5rem gap and the control height. The settings popover uses that same height for its top offset and available height. The viewport uses `viewport-fit=cover`. Header and content side gutters take the larger of the normal gutter and each side's safe-area inset; the header adds the top inset, and content bottom padding takes the larger of its gutter and the bottom inset. The phone bottom sheet adds bottom and side safe-area padding and leaves at least 16px or the top inset above its maximum height.
 
-At 640px and below or on a coarse pointer, controls reach at least 44px and the filter grows to 2.875rem (46px), with primary Body text. Navigation glyphs grow from 1.0625rem (17px) to 1.375rem (22px); search and clear glyphs grow from 1rem (16px) to 1.25rem (20px). The settings button uses 2.125rem (34px) on desktop and 2.75rem (44px) on mobile. Cells hold a 44px minimum height at every density and on every pointer. A cell's hover fill applies only where the device can hover; touch gets the same fill while pressed.
+All groups use the same CSS Grid `auto-fill` layout with equal-width columns and 0.5rem gaps. Bookmarks fill one cell each from left to right in config order. Tab and screen readers follow that order. Tiles stretch to match the tallest tile in their row. Partial rows stay left-aligned, with empty cells on the right.
+
+With Columns set to Auto, the minimum column width is 14rem in Comfortable and 11.875rem in Compact. At 640px and below, the minimums drop to 10rem and 9.375rem. Phones show at most two columns and fall back to one when two no longer fit, so a 390px phone goes to one column at Large in Comfortable. An explicit Columns setting caps the count.
+
+Density is one switch, not many: compact tightens the cell padding, gap, minimum track, and logo together. It never reduces font sizes; Text size does that.
+
+On touch, every control reaches at least 44px, even where it is drawn smaller. The settings button overlaps the bar's padding, and a title bar's target extends half the tile gap above and below it. Cells hold a 44px minimum height at every density and on every pointer. A cell's hover fill applies only where the device can hover; touch gets the same fill while pressed.
 
 ### Named Rules
 
@@ -332,15 +361,15 @@ Motion across all of these is limited to a 100ms ease-out change of color or bac
 Plain, with no filled variant.
 
 - **Shape:** Square (0px).
-- **Text button:** Transparent with a firm hairline outline, ink label, 34px minimum height on desktop and 44px on mobile, with 12px inline padding. Used only for notice recovery actions such as retry and clear filter.
-- **Icon button:** Transparent with no outline, holding a navigation glyph in soft ink. Button and glyph dimensions follow the desktop and mobile sizes in Layout. Its glyph lines up with the content edge, matching the home icon opposite, with its target kept inside the viewport.
+- **Text button:** Transparent with a firm hairline outline, ink label, at the control height with 0.75rem inline padding. Used only for notice recovery actions such as retry and clear filter.
+- **Icon button:** Transparent with no outline, holding a navigation glyph in soft ink. It is a square at the control height. Its glyph lines up with the content edge, matching the home icon opposite, with its target kept inside the viewport.
 - **Hover / Focus:** Hover adds the hover tint, and an icon button's icon steps up to ink.
 
 ### Chips
 
 Settings choices are segmented radio rows rather than free chips.
 
-- **Style:** Equal-width segments on panel fill inside one firm outline, split by 1px firm hairline gaps. Minimum height 30px on desktop and 44px on mobile, with an optional 14px icon. Labels can wrap for larger text, increasing the row height.
+- **Style:** Equal-width segments on panel fill inside one firm outline, split by 1px firm hairline gaps. They take the small control height, with an optional small glyph. Labels can wrap for larger text, increasing the row height.
 - **Columns:** Only the seven column radio choices wrap into multiple rows. Below 314px of available fieldset content width (`max-width: 313px`), they form four choices then three, with equal widths filling each row and a 44px minimum choice width. Wrapping preserves their radio behavior.
 - **State:** Selected takes the amber wash, a 1px amber inset ring, ink text, and weight 600. Hover takes the hover tint.
 
@@ -351,11 +380,11 @@ Settings choices are segmented radio rows rather than free chips.
 - **Background:** Panel on tiles and notices, strip on title bars.
 - **Shadow Strategy:** None; see Elevation & Depth.
 - **Border:** 1px hairline.
-- **Internal Padding:** Title bar 7px by 14px. Notices use 20px with an 8px stack.
+- **Internal Padding:** Title bars use 0.75rem inline, less at the chevron's end. Notices use 1.25rem with a 0.5rem stack.
 
 ### Inputs / Fields
 
-- **Style:** Panel fill with a firm hairline, 2.125rem (34px) tall on desktop and 2.875rem (46px) on mobile, holding a search icon, the input in the Body role, and once there is a query, a count and a clear control. Mobile search glyphs are 1.25rem (20px), and the clear target is 44px square.
+- **Style:** Panel fill with a firm hairline, at the control height, holding a search icon, the input in the Body role, and once there is a query, a count and a clear control. The clear target is 1.75rem square, or 44px on touch.
 - **Focus:** The whole field's border turns amber and the caret is amber. This replaces the ring on the input.
 - **Placeholder:** Faint ink at full opacity.
 - **Clear control:** Out of the Tab order, because Escape does the same. Clicking it clears and returns focus to the field.
@@ -363,18 +392,18 @@ Settings choices are segmented radio rows rather than free chips.
 
 ### Navigation
 
-- **Top bar:** Opaque ground with a bottom hairline, sticky. Left side reads as a short path: a home icon in the navigation glyph size, a faint slash, then the config title in title weight, truncating with an ellipsis when space runs out.
-- **Settings panel:** A popover anchored under the shared bar height at the safe-area-aware right gutter, 348px wide, on panel fill with a firm hairline. At 640px and below it becomes a full-width bottom sheet with only a top border, bottom and side safe-area padding, and a viewport-constrained scrollable height.
+- **Top bar:** Opaque ground with a bottom hairline, sticky. Left side reads as a short path: a home icon in the large glyph size, a faint slash, then the config title in title weight, truncating with an ellipsis when space runs out.
+- **Settings panel:** A popover anchored under the shared bar height at the safe-area-aware right gutter, 22rem wide, on panel fill with a firm hairline. At 640px and below it becomes a full-width bottom sheet with only a top border, bottom and side safe-area padding, and a viewport-constrained scrollable height.
 
 ### Bookmark Cell
 
-The signature element. A whole-tile link at a 44px minimum height, with a hairline outline on panel fill: a 26px icon (22px on phones, 20px in Compact), then a name with an optional description.
+The signature element. A whole-tile link at a 44px minimum height, with a hairline outline on panel fill: a 1.5rem logo (1.25rem in Compact), then a name with an optional description.
 
 - **Hover / Pressed:** Hover tint.
 - **Focus:** The amber ring sits inside the tile (offset -2px).
 - **Top match:** While filtering, the cell Enter will open takes the amber wash, the softer amber ring, and a small outlined Enter hint at its far end. Coarse pointers hide the hint. Once a result has keyboard focus, Enter opens that result, so the wash and hint move to it and the top match returns to rest.
-- **Icon:** Multicolor logos and single-color masks share a contained box. When a source is missing or fails, a monogram stands in: the name's first letter or digit in weight 600 at half the icon size, in soft ink, in a bordered square.
-- **Label tag** The outlined tag sits beside the name, or on narrow tiles takes the description's line, hiding the description. It uses the Count role in soft ink. Long labels truncate within the tile, leaving room for the bookmark name. A configured color adds a 6px square before the label.
+- **Icon:** Multicolor logos and single-color masks share a contained square box, so a tall or wide logo shrinks to fit and never spills out. When a source is missing or fails, a monogram stands in: the name's first letter or digit in weight 600 at half the icon size, in soft ink, in a bordered square.
+- **Label tag** The outlined tag sits beside the name, or on narrow tiles takes the description's line, hiding the description. It uses the Count role in soft ink. Long labels truncate within the tile, leaving room for the bookmark name. A configured color adds a 0.375rem square before the label.
 
 ### Widget Readout
 
@@ -386,13 +415,13 @@ A column at the right edge of a bookmark cell whose bookmark has a widget, insid
 - **Unreachable:** "Can't reach Gatus" in faint ink, spanning both rows and wrapping to two lines. The link still works, and old counts never stay on screen.
 - **Top match and focus:** The whole tile takes them as any cell does; the readout adds nothing.
 - **Narrow tiles** Below 15rem, which includes the default desktop columns and phones, up and down arrows replace the words, which stay for screen readers. The column shrinks to fit, the widget tile hides its description, and an unreachable readout becomes an unplugged icon with the same words as a tooltip and for screen readers.
-- **Layout** The column is 84px wide (76px in Compact) and grows only to fit its figures. Refreshes preserve the tile's dimensions. Counts refresh without a live region to avoid interrupting screen readers.
+- **Layout** The column is 5.25rem wide (4.75rem in Compact) and grows only to fit its figures. Refreshes preserve the tile's dimensions. Counts refresh without a live region to avoid interrupting screen readers.
 
 ### Group Header
 
-A full-width strip-toned title bar with a hairline outline: a 14px chevron and the group name at left, a count at far right. It sits 8px above its tiles and contains nothing else. While filtering, the count reads as shown over total.
+A full-width strip-toned title bar with a hairline outline: a small chevron and the group name at left, a count at far right. It sits 0.5rem above its tiles and contains nothing else. While filtering, the count reads as shown over total.
 
-- **Fold:** The whole bar is one button, reaching 44px at 640px and below or on coarse pointers. Hover and pressed add the hover tint, and focus draws the amber ring inside the bar. Folding removes the tiles at once, the chevron swaps without animating, and consecutive folded bars sit 8px apart. State is saved per browser.
+- **Fold:** The whole bar is one button, with a 44px target on touch. Hover and pressed add the hover tint, and focus draws the amber ring inside the bar. Folding removes the tiles at once, the chevron swaps without animating, and consecutive folded bars sit 0.5rem apart. State is saved per browser.
 - **While filtering:** Matching groups show open whatever their saved state, and the bar is disabled with a faint chevron, so Tab from the filter reaches results directly.
 - **Ungrouped links:** No bar, so they never fold.
 
@@ -429,7 +458,7 @@ The top bar keeps its home icon; the mark does not appear in the interface. `doc
 - **Do** use Lucide icons at stroke 1.75 with square caps and miter joins.
 - **Do** give a monogram fallback to anything that loads an external icon.
 - **Do** keep every control at 44px or more at 640px and below or on coarse pointers.
-- **Do** preserve browser text settings with a 100% root and rem role sizes; compact density changes spacing and icons, never fonts.
+- **Do** size everything from the shared tokens in rem, so it follows Text size and browser text settings; compact density changes spacing and logos, never fonts.
 - **Do** match the existing 100ms ease-out for color and background transitions, and honor reduced motion.
 - **Do** put a widget's status inside the tile it describes, so it stays part of the link.
 

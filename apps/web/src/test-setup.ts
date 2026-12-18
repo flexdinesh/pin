@@ -19,4 +19,5 @@ afterEach(() => {
   delete document.documentElement.dataset.theme
   delete document.documentElement.dataset.density
   delete document.documentElement.dataset.columns
+  delete document.documentElement.dataset.textSize
 })
